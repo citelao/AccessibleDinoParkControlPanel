@@ -13,9 +13,11 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
+    <None Remove="Pages\Ch1Point5ChangingProperties.xaml" />
     <None Remove="Pages\Ch1SimpleName.xaml" />
     <None Remove="Pages\Ch2AdvancedInfo.xaml" />
     <None Remove="Pages\Ch3Context.xaml" />
+    <None Remove="Pages\Ch4Dialogs.xaml" />
     <None Remove="Pages\Home.xaml" />
   </ItemGroup>
 
@@ -44,6 +46,16 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.1742" />
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.6.250108002" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\Ch1Point5ChangingProperties.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\Ch4Dialogs.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Page Update="Pages\Ch3Context.xaml">
