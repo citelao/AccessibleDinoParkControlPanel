@@ -7,6 +7,7 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
@@ -26,6 +27,21 @@ namespace AccessibleJurassicControlPanel.Pages
         public Ch4Dialogs()
         {
             this.InitializeComponent();
+        }
+
+        public ObservableCollection<string> TestCollection { get; } = new ObservableCollection<string>
+        {
+            "Test 1",
+            "Test 2",
+            "Test 3",
+            "Test 4",
+            "Test 5"
+        };
+
+        private void ItemContainer_Tapped(object sender, TappedRoutedEventArgs e)
+        {
+            var fe = sender as FrameworkElement;
+            var dataContext = fe?.DataContext;
         }
     }
 }

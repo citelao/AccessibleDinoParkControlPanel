@@ -33,5 +33,31 @@
                 </Flyout>
             </Button.Flyout>
         </Button>
+        
+        <ItemsView
+            ItemsSource="{x:Bind TestCollection}">
+            <ItemsView.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                    <ItemContainer>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock Text="{x:Bind}" Style="{ThemeResource BodyTextBlockStyle}"  Tapped="ItemContainer_Tapped" />
+                            <Button>Testo</Button>
+                        </StackPanel>
+                    </ItemContainer>
+                </DataTemplate>
+            </ItemsView.ItemTemplate>
+        </ItemsView>
+        
+        <ListView
+            ItemsSource="{x:Bind TestCollection}">
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                    <StackPanel Orientation="Horizontal" Spacing="8" Tapped="ItemContainer_Tapped">
+                        <TextBlock Text="{x:Bind}" Style="{ThemeResource BodyTextBlockStyle}" Tapped="ItemContainer_Tapped" />
+                        <Button>Testo</Button>
+                    </StackPanel>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
     </StackPanel>
 </Page>

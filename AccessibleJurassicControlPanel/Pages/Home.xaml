@@ -12,5 +12,155 @@
     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
         <TextBlock Text="Hi!"/>
         <TextBlock>Use the navigation pane to get started!</TextBlock>
+        <Button AutomationProperties.Name="Information" Style="{StaticResource AlternateCloseButtonStyle}">
+            <FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xE946;"/>
+            <Button.Flyout>
+                <Flyout AutomationProperties.Name="More information">
+                    <StackPanel>
+                        <TextBlock>Hello there!</TextBlock>
+                        <TextBlock>It reads!</TextBlock>
+                    </StackPanel>
+                </Flyout>
+            </Button.Flyout>
+        </Button>
+
+        <Button BorderBrush="Green">
+            <Button.Template>
+                <ControlTemplate TargetType="Button">
+                  <ContentPresenter x:Name="ContentPresenter" Background="{TemplateBinding Background}" Foreground="{TemplateBinding Foreground}" BackgroundSizing="{TemplateBinding BackgroundSizing}" BorderBrush="Red" BorderThickness="50" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" ContentTransitions="{TemplateBinding ContentTransitions}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" AutomationProperties.AccessibilityView="Raw" local:AnimatedIcon.State="Normal" xmlns:local="using:Microsoft.UI.Xaml.Controls">
+                    <ContentPresenter.BackgroundTransition>
+                      <BrushTransition Duration="0:0:0.083" />
+                    </ContentPresenter.BackgroundTransition>
+                    <VisualStateManager.VisualStateGroups>
+                      <VisualStateGroup x:Name="CommonStates">
+                        <VisualState x:Name="Normal" />
+                        <VisualState x:Name="PointerOver">
+                          <Storyboard>
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter" Storyboard.TargetProperty="Background">
+                              <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ButtonBackgroundPointerOver}" />
+                            </ObjectAnimationUsingKeyFrames>
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter" Storyboard.TargetProperty="BorderBrush">
+                              <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ButtonBorderBrushPointerOver}" />
+                            </ObjectAnimationUsingKeyFrames>
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter" Storyboard.TargetProperty="Foreground">
+                              <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ButtonForegroundPointerOver}" />
+                            </ObjectAnimationUsingKeyFrames>
+                          </Storyboard>
+                          <VisualState.Setters>
+                            <Setter Target="ContentPresenter.(controls:AnimatedIcon.State)" Value="PointerOver" />
+                          </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="Pressed">
+                          <Storyboard>
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter" Storyboard.TargetProperty="Background">
+                              <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ButtonBackgroundPressed}" />
+                            </ObjectAnimationUsingKeyFrames>
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter" Storyboard.TargetProperty="BorderBrush">
+                              <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ButtonBorderBrushPressed}" />
+                            </ObjectAnimationUsingKeyFrames>
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter" Storyboard.TargetProperty="Foreground">
+                              <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ButtonForegroundPressed}" />
+                            </ObjectAnimationUsingKeyFrames>
+                          </Storyboard>
+                          <VisualState.Setters>
+                            <Setter Target="ContentPresenter.(controls:AnimatedIcon.State)" Value="Pressed" />
+                          </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="Disabled">
+                          <Storyboard>
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter" Storyboard.TargetProperty="Background">
+                              <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ButtonBackgroundDisabled}" />
+                            </ObjectAnimationUsingKeyFrames>
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter" Storyboard.TargetProperty="BorderBrush">
+                              <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ButtonBorderBrushDisabled}" />
+                            </ObjectAnimationUsingKeyFrames>
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter" Storyboard.TargetProperty="Foreground">
+                              <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ButtonForegroundDisabled}" />
+                            </ObjectAnimationUsingKeyFrames>
+                          </Storyboard>
+                          <VisualState.Setters>
+                            <!-- DisabledVisual Should be handled by the control, not the animated icon. -->
+                            <Setter Target="ContentPresenter.(controls:AnimatedIcon.State)" Value="Normal" />
+                          </VisualState.Setters>
+                        </VisualState>
+                      </VisualStateGroup>
+                    </VisualStateManager.VisualStateGroups>
+                  </ContentPresenter>
+                </ControlTemplate>
+            </Button.Template>
+            This button has content
+        </Button>
+        
+        <Button>
+            Hello lightweight
+            
+            <Button.Resources>
+                <ResourceDictionary>
+                    <ResourceDictionary.ThemeDictionaries>
+                        <ResourceDictionary x:Key="Default">
+                            <!-- ... -->
+                        </ResourceDictionary>
+                        <ResourceDictionary x:Key="Light">
+                            <!-- ... -->
+                        </ResourceDictionary>
+                        <ResourceDictionary x:Key="HighContrast">
+                            <!-- ... -->
+                        </ResourceDictionary>
+                    </ResourceDictionary.ThemeDictionaries>
+                </ResourceDictionary>
+            </Button.Resources>
+        </Button>
+        
+        <Button>
+            <Button.Content>
+                Hi hello ahsdfjkahsdf
+            </Button.Content>
+            <!--<Button.ContentTemplate>
+                <DataTemplate>
+                    <TextBlock>no</TextBlock>
+                </DataTemplate>
+            </Button.ContentTemplate>-->
+            <Button.Template>
+                <ControlTemplate TargetType="Button">
+                    <ContentPresenter Content="{TemplateBinding Content}" />
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
+
+        <Button>
+            Flyout test
+
+            <Button.Flyout>
+                <MenuFlyout>
+                    <MenuFlyoutItem Text="Saving snapshots" />
+                    <MenuFlyoutSeparator />
+
+                    <MenuFlyoutItem Text="Pause until tomorrow">
+                        <MenuFlyoutItem.Icon>
+                            <FontIcon Glyph="&#xE72D;"/>
+                        </MenuFlyoutItem.Icon>
+                    </MenuFlyoutItem>
+                    <MenuFlyoutSeparator />
+
+                    <MenuFlyoutItem Text="Settings">
+                        <MenuFlyoutItem.Icon>
+                            <FontIcon Glyph="&#xE72D;"/>
+                        </MenuFlyoutItem.Icon>
+                    </MenuFlyoutItem>
+                    <MenuFlyoutItem Text="Send feedback">
+                        <MenuFlyoutItem.Icon>
+                            <FontIcon Glyph="&#xE72D;"/>
+                        </MenuFlyoutItem.Icon>
+                    </MenuFlyoutItem>
+                    <MenuFlyoutSeparator />
+
+                    <ToggleMenuFlyoutItem Text="Suppress results">
+                        <!--<MenuFlyoutItem.Icon>
+                            <FontIcon Glyph="&#xE72D;"/>
+                        </MenuFlyoutItem.Icon>-->
+                    </ToggleMenuFlyoutItem>
+                </MenuFlyout>
+            </Button.Flyout>
+        </Button>
     </StackPanel>
 </Page>

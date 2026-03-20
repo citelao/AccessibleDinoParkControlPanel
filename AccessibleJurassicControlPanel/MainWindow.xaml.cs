@@ -4,6 +4,8 @@ using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
 using AccessibleJurassicControlPanel.Pages;
+using Microsoft.Graphics.Display;
+using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
@@ -13,6 +15,7 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
 using Windows.Foundation;
 using Windows.Foundation.Collections;
+using Windows.Graphics.Display;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -46,6 +49,21 @@ namespace AccessibleJurassicControlPanel
         {
             this.InitializeComponent();
 
+            this.AppWindow.MoveAndResize(new Windows.Graphics.RectInt32()
+            {
+                Height = 800,
+                Width = 600,
+                X = 0,
+                Y = 0
+            });
+
+            //var area = DisplayArea.GetFromWindowId(this.AppWindow.Id, DisplayAreaFallback.Nearest);
+            //var info = Microsoft.Graphics.Display.DisplayInformation.CreateForDisplayId(area.DisplayId);
+            ////var info2 = Windows.Graphics.Display.DisplayInformation.GetForCurrentView();
+
+            //var hwnd = WinRT.Interop.WindowNative.GetWindowHandle(this);
+            //var info3 = DisplayInformationInterop.GetForMonitor(hwnd);
+
             ContentFrame.Navigate(typeof(Home));
         }
 
@@ -59,3 +77,4 @@ namespace AccessibleJurassicControlPanel
         }
     }
 }
+

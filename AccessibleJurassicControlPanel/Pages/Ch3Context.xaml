@@ -27,7 +27,7 @@
             <TextBlock Text="Tunnel to raptors"
                        AutomationProperties.HeadingLevel="Level1"
                        Style="{ThemeResource BodyStrongTextBlockStyle}" />
-            <ToggleButton>Open</ToggleButton>
+            <ToggleButton AutomationProperties.Name="Open tunnel to raptors">Open</ToggleButton>
         </StackPanel>
 
         <StackPanel
@@ -41,7 +41,7 @@
             <TextBlock Text="Tunnel to helipad"
                        AutomationProperties.HeadingLevel="Level1"
                        Style="{ThemeResource BodyStrongTextBlockStyle}" />
-            <ToggleButton>Open</ToggleButton>
+            <ToggleButton AutomationProperties.Name="Open tunnel to helipad">Open</ToggleButton>
         </StackPanel>
 
         <StackPanel
